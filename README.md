@@ -1,6 +1,6 @@
 # Auto Blog
 
-Blog automatizado de sismología para Chile: scrapea datos del sitio [sismologia.cl](https://www.sismologia.cl), los procesa y normaliza, y publica los sismos como posts de blog con visualización en DataTables + Plotly.js y feed RSS.
+Blog automatizado de sismología para Chile: scrapea datos del sitio [sismologia.cl](https://www.sismologia.cl), los procesa y normaliza, y publica los sismos como posts de blog con visualización en DataTables + Plotly.js.
 
 [![CI](https://github.com/bi0punk/auto_blog/actions/workflows/ci.yml/badge.svg)](https://github.com/bi0punk/auto_blog/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/)
@@ -25,7 +25,6 @@ Blog automatizado de sismología para Chile: scrapea datos del sitio [sismologia
 - Procesamiento y normalización de datos (magnitude, lat/lon, UTC time).
 - Publicación automática de sismos como posts de blog.
 - Frontend con DataTables + Plotly.js para visualizar sismos.
-- Feed RSS.
 
 ## Arquitectura
 
@@ -38,7 +37,6 @@ flowchart LR
   W -->|inserta Post| D[(Django ORM<br/>SQLite)]
   D --> U[Django UI<br/>/blog/]
   U --> V[DataTables + Plotly.js]
-  D --> R[Feed RSS]
 ```
 
 ## Stack
@@ -95,7 +93,7 @@ Visitar `http://localhost:8000/blog/`.
 1. Configura `.env` (ver [Configuración](#configuración)).
 2. Arranca Redis + Celery worker + Celery beat + Django.
 3. Celery Beat dispara el scraping según el schedule; los sismos nuevos se publican como posts.
-4. Revisa el blog en `/blog/` y el feed RSS.
+4. Revisa el blog en `/blog/`.
 
 Datos de ejemplo en `sismos_20240702.csv`.
 
@@ -127,8 +125,9 @@ CI: GitHub Actions (`.github/workflows/ci.yml`) sobre Python 3.12: **lint** (`ru
 ## Roadmap
 
 - [x] Scraping periódico con Celery Beat
-- [x] Publicación automática de posts + feed RSS
+- [x] Publicación automática de posts
 - [x] Frontend con DataTables + Plotly.js
+- [ ] Feed RSS
 - [ ] Alertas por Telegram
 - [ ] Tests del scraper con fixtures HTML
 - [ ] Dashboard histórico
